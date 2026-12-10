@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="description" content="Yewon Lee — 나에 대한 나에 의한 나로 인한" />
+<title>Yewon Lee — Portfolio</title>
+<style>
+  :root{--black:#080808;--white:#fff;--muted:#777;--line:#e9e9e9;--pad:clamp(20px,4vw,64px)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--white)}
+  body{margin:0;background:var(--white);color:var(--black);font-family:Arial,Helvetica,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  button,a{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{text-decoration:none}
+  .topbar{position:fixed;z-index:30;top:0;left:0;width:100%;height:64px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;mix-blend-mode:normal;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.045)}
+  .brand{font-size:12px;letter-spacing:.12em;font-weight:600}
+  .nav{display:flex;gap:clamp(16px,3vw,42px);align-items:center}
+  .nav a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;transition:opacity .25s}
+  .nav a:hover,.nav a.active{opacity:1}
+  .page{min-height:100svh;position:relative;scroll-margin-top:64px}
+  #home{min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px var(--pad) 70px}
+  .home-meta{position:absolute;z-index:3;top:clamp(90px,15vh,150px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-start;font-size:11px;line-height:1.7;letter-spacing:.08em}
+  .home-meta .social{border-bottom:1px solid #aaa;padding-bottom:3px}
+  .hero-circle{position:absolute;width:min(68vw,72vh,760px);aspect-ratio:1;border-radius:50%;background:#050505;transform:scale(.42);transition:transform 1.15s cubic-bezier(.16,1,.3,1);cursor:pointer;outline:none;z-index:1}
+  .hero-circle:hover,.hero-circle:focus-visible,.hero-circle.expanded{transform:scale(1.16)}
+  .hero-circle:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);transform:scale(.88);opacity:0;transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+  .hero-circle.expanded:after{transform:scale(1.03);opacity:1}
+  .hero-name{position:relative;z-index:2;color:#fff;text-align:center;pointer-events:none;mix-blend-mode:difference;transform:translateY(-2px)}
+  .hero-name h1{font-size:clamp(38px,8vw,112px);line-height:.9;letter-spacing:-.075em;font-weight:500;margin:0;white-space:nowrap}
+  .hero-name p{font-size:10px;letter-spacing:.22em;margin:18px 0 0;text-transform:uppercase;opacity:.8}
+  .circle-hint{position:absolute;z-index:4;bottom:clamp(38px,8vh,78px);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#777;transition:opacity .3s}
+  .hero-circle.expanded~.circle-hint{opacity:0}
+  .home-bottom{position:absolute;bottom:28px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;color:#777}
+  #works{padding:120px var(--pad) 120px;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 clamp(34px,6vw,80px);gap:20px}
+  .section-head h2{font-size:clamp(36px,7vw,88px);font-weight:400;letter-spacing:-.075em;line-height:.85;margin:0}
+  .section-head p{font-size:10px;letter-spacing:.12em;color:#777;margin:0 0 4px;text-align:right;line-height:1.7}
+  .work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2.2vw,32px);row-gap:clamp(52px,9vw,128px);align-items:start}
+  .work{border:0;padding:0;background:transparent;text-align:left;display:block;min-width:0;cursor:pointer;transition:opacity .25s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .work:hover{opacity:.78;transform:translateY(-5px)}
+  .work figure{margin:0;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center}
+  .work img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .work:hover img{transform:scale(1.025)}
+  .work figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:11px;letter-spacing:.02em}
+  .work figcaption .year{color:#888;white-space:nowrap}
+  /* Deliberate asymmetry: image proportions and placement create the rhythm. */
+  .w1{grid-column:1 / span 4;margin-top:2vw}.w2{grid-column:6 / span 6;margin-top:7vw}.w3{grid-column:2 / span 4}.w4{grid-column:8 / span 3;margin-top:5vw}.w5{grid-column:1 / span 5;margin-top:4vw}.w6{grid-column:8 / span 4}.w7{grid-column:3 / span 5;margin-top:3vw}.w8{grid-column:9 / span 3;margin-top:8vw}.w9{grid-column:1 / span 6;margin-top:1vw}.w10{grid-column:8 / span 4;margin-top:9vw}
+  .w1 img{max-height:520px}.w2 img{max-height:580px}.w3 img{max-height:500px}.w4 img{max-height:520px}.w5 img{max-height:600px}.w6 img{max-height:420px}.w7 img{max-height:540px}.w8 img{max-height:520px}.w9 img{max-height:480px}.w10 img{max-height:560px}
+  #about{padding:120px var(--pad) 80px;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh}
+  .about-top{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .about-title{font-size:clamp(42px,8vw,112px);line-height:.88;letter-spacing:-.08em;font-weight:400;margin:0}
+  .about-copy{max-width:420px;margin:8px 0 0 auto;font-size:clamp(14px,1.6vw,19px);line-height:1.8;letter-spacing:-.035em}
+  .about-copy .tagline{font-size:clamp(24px,4vw,48px);letter-spacing:-.07em;line-height:1.1;margin:0 0 28px}
+  .game-area{margin-top:clamp(80px,13vh,150px);border-top:1px solid var(--line);padding-top:22px}
+  .game-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}
+  .game-head h3{font-size:12px;letter-spacing:.1em;font-weight:500;margin:0}
+  .game-head p{font-size:10px;color:#777;margin:0;letter-spacing:.04em}
+  .game-wrap{position:relative;width:100%;height:clamp(270px,42vw,470px);background:#050505;overflow:hidden;touch-action:pan-y}
+  #gameCanvas{display:block;width:100%;height:100%}
+  .game-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;text-align:center;pointer-events:none;transition:opacity .25s}
+  .game-overlay.hidden{opacity:0}
+  .game-overlay strong{font-size:clamp(24px,4vw,48px);font-weight:400;letter-spacing:-.06em}
+  .game-overlay span{font-size:10px;letter-spacing:.12em;margin-top:12px;opacity:.65}
+  .game-controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
+  .game-controls p{font-size:10px;color:#777;margin:0;line-height:1.6}
+  .plain-btn{background:transparent;border:1px solid #111;border-radius:0;padding:10px 16px;font-size:10px;letter-spacing:.1em;transition:background .2s,color .2s}
+  .plain-btn:hover{background:#111;color:#fff}
+  .footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:20px;margin-top:80px;font-size:10px;letter-spacing:.1em;color:#777}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;padding:clamp(20px,5vw,70px);overflow:auto}
+  .modal.open{display:flex;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-inner{width:min(100%,1100px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:clamp(24px,5vw,70px);align-items:center;position:relative}
+  .modal-image{background:#f5f5f5;display:flex;align-items:center;justify-content:center;min-height:200px}
+  .modal-image img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain}
+  .modal-info{align-self:center}.modal-info .index{font-size:10px;color:#888;letter-spacing:.15em}.modal-info h3{font-size:clamp(30px,5vw,64px);font-weight:400;letter-spacing:-.08em;line-height:1;margin:18px 0 10px}.modal-info .modal-year{font-size:11px;color:#777}.modal-info .desc{font-size:13px;line-height:1.9;margin-top:36px;white-space:pre-line;max-width:340px}
+  .close-modal{position:fixed;top:24px;right:var(--pad);border:0;background:transparent;font-size:11px;letter-spacing:.12em;padding:10px}
+  .page-number{position:absolute;right:var(--pad);bottom:24px;font-size:10px;color:#888;letter-spacing:.12em}
+  @media(max-width:700px){
+    .topbar{height:56px}.nav{gap:14px}.nav a{font-size:9px}.brand{font-size:10px}
+    #home{padding-top:90px}.home-meta{top:78px;font-size:9px}.hero-circle{width:min(86vw,62vh)}.hero-name h1{font-size:clamp(34px,10vw,64px)}.hero-name p{font-size:8px}
+    #works{padding-top:100px}.section-head{margin-bottom:36px}.section-head h2{font-size:48px}.section-head p{font-size:9px}
+    .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:52px}
+    .w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10{grid-column:auto;margin-top:0}
+    .w2,.w5,.w9{grid-column:span 2}.w1 img,.w2 img,.w3 img,.w4 img,.w5 img,.w6 img,.w7 img,.w8 img,.w9 img,.w10 img{max-height:56vh}
+    .work figcaption{font-size:10px;padding-top:9px}
+    #about{padding-top:100px}.about-top{grid-template-columns:1fr;gap:34px}.about-title{font-size:clamp(52px,15vw,84px)}.about-copy{margin:0;max-width:520px}.about-copy .tagline{font-size:34px}
+    .game-area{margin-top:80px}.game-wrap{height:340px}.game-head{align-items:flex-start;flex-direction:column;gap:7px}
+    .modal-inner{grid-template-columns:1fr;gap:24px;align-items:start}.modal-image img{max-height:55vh}.modal-info h3{font-size:42px;margin:12px 0 7px}.modal-info .desc{margin-top:20px;font-size:12px}.close-modal{top:8px;right:12px}
+    .footer{font-size:9px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">YEWON LEE</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home" class="active">01 / HOME</a>
+    <a href="#works">02 / WORKS</a>
+    <a href="#about">03 / ABOUT</a>
+  </nav>
+</header>
+<main>
+  <section class="page" id="home" aria-label="Home">
+    <div class="home-meta"><div>Yewon Lee<br>Visual Artist / Korea</div><a class="social" href="https://www.instagram.com/2ye1.archive/" target="_blank" rel="noopener">@2ye1.archive ↗</a></div>
+    <button class="hero-circle" id="heroCircle" aria-label="Expand the black circle" aria-pressed="false"></button>
+    <div class="hero-name"><h1>YEWON LEE</h1><p>나에 대한 나에 의한 나로 인한</p></div>
+    <div class="circle-hint">TOUCH THE CIRCLE</div>
+    <div class="home-bottom"><span>PORTFOLIO — 2025 / 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <span class="page-number">01 — 03</span>
+  </section>
+
+  <section class="page" id="works" aria-label="Works">
+    <div class="section-head"><h2>Works<span style="font-size:.35em;vertical-align:top;letter-spacing:0;margin-left:8px">10</span></h2><p>SELECT A WORK<br>TO VIEW DETAILS</p></div>
+    <div class="work-grid" id="workGrid"></div>
+    <span class="page-number">02 — 03</span>
+  </section>
+
+  <section class="page" id="about" aria-label="About and game">
+    <div class="about-top">
+      <h2 class="about-title">About<br>myself.</h2>
+      <div class="about-copy"><p class="tagline">별이 될거에요.</p><p>이예원은 사물과 기억, 형태와 그것을 바라보는 시선 사이를 탐색합니다. 익숙한 것의 모양을 조금 비틀고, 당연하게 여겨온 관계에 작은 질문을 놓습니다.</p><p>나에 대한 나에 의한 나로 인한.</p></div>
+    </div>
+    <div class="game-area">
+      <div class="game-head"><h3>A SMALL GAME — BREAK THE CIRCLE</h3><p>MOVE THE BAR · BOUNCE THE BALL · BREAK THE FORM</p></div>
+      <div class="game-wrap" id="gameWrap">
+        <canvas id="gameCanvas" aria-label="Break the circle game"></canvas>
+        <div class="game-overlay" id="gameOverlay"><strong>BREAK THE CIRCLE.</strong><span>CLICK OR TAP TO BEGIN</span></div>
+      </div>
+      <div class="game-controls"><p>마우스 또는 손가락으로 바를 움직여 공을 튕기세요.<br>공이 원에 닿을 때마다 원이 깨집니다.</p><button class="plain-btn" id="restartGame">PLAY AGAIN ↗</button></div>
+    </div>
+    <footer class="footer"><span>YEWON LEE © 2026</span><a href="https://www.instagram.com/2ye1.archive/" target="_blank" rel="noopener">INSTAGRAM @2YE1.ARCHIVE ↗</a><span>END OF PAGE</span></footer>
+    <span class="page-number">03 — 03</span>
+  </section>
+</main>
+
+<div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="close-modal" id="closeModal">CLOSE ×</button>
+  <div class="modal-inner"><div class="modal-image"><img id="modalImg" src="" alt=""></div><div class="modal-info"><span class="index" id="modalIndex"></span><h3 id="modalTitle"></h3><div class="modal-year" id="modalYear"></div><p class="desc" id="modalDesc"></p></div></div>
+</div>
+<script>
+/* 작품 정보는 이 배열에서 직접 수정할 수 있습니다.
+   이미지 파일명은 01.webp ~ 10.webp 입니다.
+   GitHub 저장소의 index.html을 수정하고 Commit changes 하면 공개 사이트에도 반영됩니다. */
+const works = [
+  {title:'404',year:'2025',image:'01.webp',description:'존재하지만 발견되지 않는 것, 보이지만 읽히지 않는 것에 관한 작업.'},
+  {title:'이것은 의자가 아니다',year:'2025',image:'02.webp',description:'의자라는 이름과 의자라는 형태, 그리고 그것을 의자라고 믿게 만드는 조건을 바라본다.'},
+  {title:'나무',year:'2025',image:'03.webp',description:'나무의 형태를 빌려 생장과 흔적, 남겨진 시간의 표면을 생각한다.'},
+  {title:'신',year:'2025',image:'04.webp',description:'무게와 매달림, 아래에 놓인 사물과 위에 떠 있는 사물 사이의 관계를 다룬다.'},
+  {title:'모순',year:'2025',image:'05.webp',description:'기록하고 표시하려는 체계와 그 체계에서 벗어나는 시간의 흔적.'},
+  {title:'작품의 최소 단위',year:'2026',image:'06.webp',description:'하나의 작품이 성립하기 위해 필요한 가장 작은 조건을 질문한다.'},
+  {title:'이것은 의자가 아니다',year:'2026',image:'07.webp',description:'앉는 기능과 바라보는 대상 사이에서 의자의 의미가 어떻게 달라지는지 살핀다.'},
+  {title:'돌아갈 순 없지만..',year:'2026',image:'08.webp',description:'사라진 장소와 지나간 시간은 돌아오지 않지만, 어떤 형태로든 현재에 남아 있다.'},
+  {title:'태초의 원',year:'2026',image:'09.webp',description:'겉으로는 완전한 원의 형태를 띠지만, 내부에는 서로 다른 크기와 방향의 구멍이 놓여 있다. 하나의 원 안에 생긴 세 개의 틈을 통해 완전함과 불완전함의 경계를 생각한다.'},
+  {title:'Gymnopédie',year:'2026',image:'10.webp',description:'반복되는 움직임과 표면의 리듬을 통해 느린 시간과 감각의 층위를 떠올린다.'}
+];
+const grid=document.getElementById('workGrid');
+works.forEach((work,i)=>{
+  const button=document.createElement('button');button.className='work w'+(i+1);button.type='button';button.setAttribute('aria-label',work.title+' 작품 설명 보기');
+  const figure=document.createElement('figure');const img=document.createElement('img');img.src=work.image;img.alt=work.title;img.loading='lazy';
+  const caption=document.createElement('figcaption');const title=document.createElement('span');title.textContent=work.title;const year=document.createElement('span');year.className='year';year.textContent=work.year;
+  caption.append(title,year);figure.append(img);button.append(figure,caption);button.addEventListener('click',()=>openWork(i));grid.append(button);
+});
+const modal=document.getElementById('workModal');
+function openWork(i){const w=works[i];document.getElementById('modalImg').src=w.image;document.getElementById('modalImg').alt=w.title;document.getElementById('modalIndex').textContent=String(i+1).padStart(2,'0')+' / 10';document.getElementById('modalTitle').textContent=w.title;document.getElementById('modalYear').textContent=w.year;document.getElementById('modalDesc').textContent=w.description;modal.classList.add('open');document.body.style.overflow='hidden';}
+function closeWork(){modal.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('closeModal').addEventListener('click',closeWork);modal.addEventListener('click',e=>{if(e.target===modal)closeWork()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWork()});
+const circle=document.getElementById('heroCircle');circle.addEventListener('click',()=>{const on=circle.classList.toggle('expanded');circle.setAttribute('aria-pressed',String(on))});
+// Active navigation state
+const sections=[...document.querySelectorAll('main .page')];const navLinks=[...document.querySelectorAll('.nav a')];
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{threshold:.35});sections.forEach(s=>observer.observe(s));}
+
+// Break-the-circle mini game: a paddle, bouncing ball, and a destructible ring.
+(()=>{
+ const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d'),wrap=document.getElementById('gameWrap'),overlay=document.getElementById('gameOverlay');
+ let W=0,H=0,dpr=1,playing=false,raf=0,ball,paddle,bricks=[],score=0,last=0;
+ const resize=()=>{const r=wrap.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset(false);draw();};
+ function reset(show=true){cancelAnimationFrame(raf);playing=false;score=0;paddle={x:W/2-48,y:H-28,w:96,h:7};ball={x:W/2,y:H-48,r:6,vx:3.1,vy:-3.8};bricks=[];const cx=W/2,cy=H*.34,rad=Math.min(W*.24,H*.37),count=28;for(let i=0;i<count;i++){const a=(Math.PI*2*i)/count;bricks.push({x:cx+Math.cos(a)*rad,y:cy+Math.sin(a)*rad,r:Math.max(7,Math.min(12,W*.012)),alive:true,a});}if(show)overlay.classList.remove('hidden');}
+ function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
+   // fragments / ring
+   bricks.forEach((b,i)=>{if(!b.alive)return;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a+Math.PI/2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*1.45);ctx.stroke();ctx.restore();});
+   // subtle score
+   ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='10px Arial';ctx.fillText('BROKEN  '+score,18,22);
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#fff';ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+ }
+ function movePaddle(x){paddle.x=Math.max(8,Math.min(W-paddle.w-8,x-paddle.w/2));}
+ function start(){if(playing)return;playing=true;overlay.classList.add('hidden');last=0;raf=requestAnimationFrame(loop);}
+ function loop(t){if(!playing)return;const dt=Math.min((t-last||16)/16,2);last=t;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+   if(ball.x<ball.r||ball.x>W-ball.r)ball.vx*=-1;if(ball.y<ball.r)ball.vy=Math.abs(ball.vy);
+   if(ball.y+ball.r>=paddle.y&&ball.y<paddle.y+paddle.h+8&&ball.x>paddle.x&&ball.x<paddle.x+paddle.w&&ball.vy>0){const hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);ball.vx=hit*4.6;ball.vy=-Math.max(3.2,Math.abs(ball.vy));}
+   bricks.forEach(b=>{if(!b.alive)return;const dx=ball.x-b.x,dy=ball.y-b.y;if(dx*dx+dy*dy<(ball.r+b.r+2)**2){b.alive=false;score++;const len=Math.hypot(dx,dy)||1;const nx=dx/len,ny=dy/len;if(Math.abs(nx)>Math.abs(ny))ball.vx=Math.abs(ball.vx)*Math.sign(nx||1);else ball.vy=Math.abs(ball.vy)*-Math.sign(ny||1);}});
+   if(ball.y>H+20){reset(true);draw();return;}if(bricks.every(b=>!b.alive)){reset(true);overlay.querySelector('strong').textContent='A NEW CIRCLE.';draw();return;}draw();raf=requestAnimationFrame(loop);
+ }
+ function pointer(e){const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left);movePaddle(x);if(!playing)start();}
+ canvas.addEventListener('pointerdown',pointer);canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pointer(e)});document.getElementById('restartGame').addEventListener('click',()=>{overlay.querySelector('strong').textContent='BREAK THE CIRCLE.';reset(true);draw();start();});overlay.addEventListener('click',start);
+ window.addEventListener('resize',resize);resize();
+})();
+</script>
+</body>
+</html>
